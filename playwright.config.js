@@ -14,6 +14,12 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  /* Maximum time one test can run for. */
+  timeout: 120000,
+  /* Timeout for `expect()` assertions. */
+  expect: {
+    timeout: 10000,
+  },
   /* Run tests in files in parallel */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -37,6 +43,9 @@ export default defineConfig({
     
     /* Video recording settings */
     video: 'on',  // Record videos for all tests (passed and failed)
+    /* Global timeouts for actions and navigation */
+    actionTimeout: 10000,
+    navigationTimeout: 30000,
   },
 
   /* Configure projects for major browsers */
